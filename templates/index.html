@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spam check</title>
+<style>
+:root{--bg:#e7ecf3;--paper:#fff;--ink:#172238;--line:#aab6ca;--spam:#b3261e;--ok:#17643a;--unsure:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;padding:32px 16px}
+main{max-width:720px;margin:auto}
+h1{font-size:2rem;margin:0 0 4px}
+.letter{background:var(--paper);padding:10px;margin-top:20px;
+ border:8px solid transparent;border-image:repeating-linear-gradient(135deg,#b3261e 0 12px,#fff 12px 20px,#1f4e96 20px 32px,#fff 32px 40px) 8}
+textarea{width:100%;min-height:260px;border:0;resize:vertical;font:inherit;color:inherit}
+button{margin-top:14px;font:inherit;padding:10px 26px;background:var(--ink);color:#fff;border:0;cursor:pointer}
+.result{margin-top:24px;background:var(--paper);padding:18px 22px;border-left:10px solid var(--c)}
+.spam{--c:var(--spam)}.not-spam{--c:var(--ok)}.not-sure{--c:var(--unsure)}
+.result h2{margin:0;color:var(--c);font-size:1.8rem}
+meter{width:100%;height:18px}
+</style></head><body><main>
+<h1>Is this email spam?</h1>
+<p>Paste the subject and the message below.</p>
+<form method="post">
+ <div class="letter"><textarea name="email" required aria-label="Email text">{{ text }}</textarea></div>
+ <button>Check email</button>
+</form>
+{% if result %}
+<section class="result {{ result.kind }}">
+ <h2>{{ result.label }}</h2>
+ <p>Spam score: {{ result.percent }}%</p>
+ <meter min="0" max="100" value="{{ result.percent }}"></meter>
+ {% if result.short %}<p>This text is very short, so the result is less reliable.</p>{% endif %}
+ <p>Don't click links or share passwords just because an email passes this check.</p>
+</section>
+{% endif %}
+</main></body></html>
